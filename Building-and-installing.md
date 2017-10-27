@@ -10,7 +10,7 @@ Developers who would like to modify (and we hope, contribute to) BamTools direct
 ## Get CMake
 BamTools has been migrated to a CMake-based build system.  We believe that this 
 should simplify the build process across all platforms, especially with the 
-BamTools API now available primarily as a shared library (that you link to instead of compiling 
+BamTools API now available primarily as a static or shared library (that you link to instead of compiling 
 lots of source files directly into your application). CMake is available on all 
 major platforms, and indeed comes *out-of-the-box* with many Linux distributions.
 
@@ -20,7 +20,7 @@ To see if you have CMake (and if so, which version) try this command:
 $ cmake --version
 ```
 
-BamTools requires CMake (version >= 2.6.4). If you are missing CMake or have an 
+BamTools requires CMake (version >= 3.0). If you are missing CMake or have an 
 older version, check your OS package manager (for Linux users) or download it here:
 http://www.cmake.org/cmake/resources/software.html .
 
@@ -35,8 +35,10 @@ In the top-level directory of BamTools, type the following commands:
 ```console
   $ mkdir build
   $ cd build
-  $ cmake ..
+  $ cmake -DCMAKE_INSTALL_PREFIX=/my/install/dir ..
 ```
+where `CMAKE_INSTALL_PREFIX` is the root of your final installation directory.
+
 Microsoft Visual Studio users:
 This step creates a VS solution file (.sln), which can then be built to create 
 the toolkit executable and API DLL's.
@@ -48,27 +50,16 @@ After running cmake, just run:
   $ make
 ```
 
-Then go back up to the BamTools root directory.
+## Install BamTools
+
+You should never copy stuff out of the temporary build dir. Instead, stage and/or install your compiled copy by running
 
 ```console
-  $ cd ..
+  $ make DESTDIR=/my/stage/dir install
 ```
 
-Assuming the build process finished correctly, you should be able to find the 
-toolkit executable here:
+such that the root of the installed files will be `/my/stage/dir/my/install/dir`. You can omit passing `DESTDIR` if you're installing into the final persistent directory.
 
-```console
-  ./bin/
-```
+The final directories within `CMAKE_INSTALL_PREFIX` can be adjusted by changing `CMAKE_INSTALL_BINDIR`, `CMAKE_INSTALL_LIBDIR` and `CMAKE_INSTALL_INCLUDEDIR` in order to change the binary, library respectively include header dir.
 
-The BamTools API and Utils libraries will be found here:
-
-```console
-  ./lib/
-```
-
-The BamTools API headers will be found here:
- 
-```console
-  ./include/*
-```
+Currently, BamTools is built as a static library, as this makes bundling and consuming from other applications easier. If you prefer dynamically linking to BamTools, just pass `-DBUILD_SHARED_LIBS=ON` to `cmake`.
