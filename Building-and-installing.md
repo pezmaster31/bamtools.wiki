@@ -2,12 +2,13 @@
 The easiest way to get BamTools is to clone the git repository straight from GitHub:
 
 ```console
-$ git clone git://github.com/pezmaster31/bamtools.git
+  $ git clone git://github.com/pezmaster31/bamtools.git
 ```
 
 Developers who would like to modify (and we hope, contribute to) BamTools directly, may fork the project using the 'Fork' button at the top of the BamTools homepage, then pull down their own version of BamTools.
 
-## Get CMake
+## Get Dependencies
+### CMake
 BamTools has been migrated to a CMake-based build system.  We believe that this 
 should simplify the build process across all platforms, especially with the 
 BamTools API now available primarily as a static or shared library (that you link to instead of compiling 
@@ -17,12 +18,18 @@ major platforms, and indeed comes *out-of-the-box* with many Linux distributions
 To see if you have CMake (and if so, which version) try this command:
 
 ```console
-$ cmake --version
+  $ cmake --version
 ```
 
 BamTools requires CMake (version >= 3.0). If you are missing CMake or have an 
 older version, check your OS package manager (for Linux users) or download it here:
 http://www.cmake.org/cmake/resources/software.html .
+
+### JsonCpp
+BamTools also makes use of JsonCpp for certain serialization tasks. For users of macOS, Linux and other BSD based operating systems, it is strongly recommended that you install JsonCpp >= 1.8.0 from your operating system's standard repository (apt-get, emerge, macports, homebrew, ports etc.). BamTools tries to follow upstream JsonCpp activity and bundles the latest version in order to maximize compatibility, yet using the package from your OS provides the best integration experience.
+
+On Windows, not using the bundled copy of JsonCpp is generally not tractable. You can try using `pkg-config` on Windows for JsonCpp too, but this is rather involved and only recommended for advanced users.
+
 
 ## Build BamTools
 Ok, now that you have CMake ready to go, let's build BamTools.  A good
